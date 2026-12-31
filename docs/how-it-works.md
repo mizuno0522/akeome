@@ -47,11 +47,15 @@ flowchart LR
 
 粒の広がりは、大きさ $S$ と向き $R$ から作る共分散行列で表します。
 
-$$\Sigma = R\,S\,S^{\top}R^{\top}$$
+```math
+\Sigma = R\,S\,S^{\top}R^{\top}
+```
 
 画面の1点の色は、手前の粒から順に重ねて決めます。$c_i$ は粒の色、$\alpha_i$ はその点での濃さです。
 
-$$C = \sum_i c_i\,\alpha_i \prod_{j<i}(1-\alpha_j)$$
+```math
+C = \sum_i c_i\,\alpha_i \prod_{j \lt i}(1-\alpha_j)
+```
 
 手前の粒が濃いほど、奥の粒は見えにくくなるという意味です。
 
@@ -134,7 +138,9 @@ ffmpegで動画に音楽と曲名を付け、始まりと終わりをなめら�
 
 混ぜる割合 $w$ は、残す範囲の端を $R$、中心からの距離を $r$、ぼかす幅を $F$ として、次の式で決めます。
 
-$$t=\mathrm{clamp}\left(\frac{R-r}{F},0,1\right),\qquad w=t^2(3-2t),\qquad c'=w\,c+(1-w)\,c_{\text{背景}}$$
+```math
+t=\mathrm{clamp}\left(\frac{R-r}{F},0,1\right),\qquad w=t^2(3-2t),\qquad c'=w\,c+(1-w)\,c_{\text{背景}}
+```
 
 $w$ は1から0へ、始まりと終わりがゆるやかに変わります。直線で変えるより、境目が目立ちません。端では粒の色が背景と同じになるので、そこで切っても切り口が見えません。高さの方向も同じです。
 
