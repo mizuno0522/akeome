@@ -38,5 +38,8 @@ cv.onpointermove=e=>{const p=ps.get(e.pointerId);if(!p)return;if(ps.size===1){ta
 cv.addEventListener('wheel',e=>{e.preventDefault();td*=Math.exp(e.deltaY*.001);still()},{passive:false});
 addEventListener('keydown',e=>{const k={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key];if(k){ta+=k[0];te+=k[1]}else if(e.key==='+')td*=.92;else if(e.key==='-')td*=1.08;else return;e.preventDefault();still()});
 const au=$('a'),bt=$('b'),lab=()=>{bt.textContent=au.paused?'音楽を流す':'音楽を止める';bt.setAttribute('aria-pressed',!au.paused)};au.volume=.7;bt.onclick=()=>{au.paused?au.play().catch(()=>{bt.textContent='音楽を再生できません'}):au.pause()};au.onplay=au.onpause=lab;
+// music is on by default: play at once if the browser allows it, otherwise on the first touch, click or key
+const ev=['pointerup','click','keydown'],off=()=>ev.forEach(n=>removeEventListener(n,go,true)),go=e=>{if(e.target.closest&&e.target.closest('button,a'))return;au.play().then(off).catch(()=>{})};
+bt.addEventListener('click',off);ev.forEach(n=>addEventListener(n,go,true));au.play().then(off).catch(()=>{const h=document.querySelector('p');h.append(document.createElement('br'),'画面に触れると音楽が流れます')});
 if(gl)requestAnimationFrame(draw);
 </script></body></html>
